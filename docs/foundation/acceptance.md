@@ -4,7 +4,7 @@ This record covers the foundation deliverables and technical evidence. Final pha
 
 | Phase | Technical result | Evidence |
 | --- | --- | --- |
-| F03.1 | Repository and governance established | [Main prompt](../../AGENTS.md), [specialist index](../../.agquantumssh/README.md) |
+| F03.1 | Repository and governance established | [Local governance](#local-governance) |
 | F03.2 | Approved English baselines recorded and versioned | [Documentation index](../README.md), [traceability](../roadmap/traceability.md) |
 | F03.3 | Frozen Python environment, quality gates, package build, and clean install established | [Development workflow](../development/setup.md) |
 | F03.4 | Isolated classical, hybrid NTRU, and hybrid ML-KEM laboratory brought up and torn down | [Lab configuration and lifecycle](../../labs/README.md) |
@@ -14,6 +14,10 @@ This record covers the foundation deliverables and technical evidence. Final pha
 | F03.8 | Three warm-ups and 15 measured invocations validated the data collection path | [Method and results](../../labs/f03.8-evidence.md), [raw samples](../../labs/f03.8-samples.json) |
 
 The [roadmap acceptance criteria](../roadmap/roadmap.md#f03-acceptance-criteria) define the foundation checks. The [diagrams](diagrams.md) describe how the lab and validation fit together. The [reference verification](reference-verification.md) records the standards and version checks.
+
+## Local governance
+
+F03.9.2 moved `AGENTS.md` and `.agquantumssh/` out of the tracked tree. The main prompt, specialist index, and 12 profiles remain available in the existing local checkout. A fresh clone of the current branch omits these files. Earlier commits retain their original contents.
 
 ## Licensing amendment
 

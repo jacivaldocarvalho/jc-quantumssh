@@ -1,6 +1,6 @@
 # 3. F02 — Architecture and threat modeling
 
-Architecture Baseline v1.0 was formally approved, including all 22 review items, the 12 ADRs and the 24-threat register. The approved repository governance is recorded in [AGENTS.md](../../AGENTS.md) and the [specialist directory](../../.agquantumssh/README.md).
+Architecture Baseline v1.0 was formally approved, including all 22 review items, the 12 ADRs and the 24-threat register. See the [foundation record](../foundation/acceptance.md#local-governance) for governance scope.
 
 ## 3.1 Architectural principles
 
@@ -90,7 +90,7 @@ jc-quantumssh/
 └── uv.lock
 ```
 
-This is the intended architecture, not the current repository inventory. Create directories as required by each phase; avoid empty files and speculative implementations.
+This is the intended architecture, not the current repository inventory. The governance entries identify local files. Create directories as required by each phase; avoid empty files and speculative implementations.
 
 ## 3.7 Discovery and evidence architecture
 
@@ -265,7 +265,7 @@ Adopt Docs as Code, organized with inspiration from Diátaxis, and use Mermaid d
 | File/directory | Purpose |
 |---|---|
 | `README.md` | Product introduction and initial usage |
-| `AGENTS.md` | Development-agent governance |
+| `AGENTS.md` | Local development-agent governance |
 | `SECURITY.md` | Security policy |
 | `CONTRIBUTING.md` | Contribution guidance |
 | `CHANGELOG.md` | Version history |

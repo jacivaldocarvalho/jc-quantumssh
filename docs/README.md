@@ -1,6 +1,6 @@
 # JC QuantumSSH documentation
 
-The approved F00–F02 planning baseline is recorded here. Section numbers follow the source document, `JC-QuantumSSH-Baseline-v1.0.md`. See the [roadmap](roadmap/roadmap.md) for phase allocations and the [traceability matrix](roadmap/traceability.md) for planning links. Follow the [repository governance](../AGENTS.md) when changing these records.
+The approved F00–F02 planning baseline is recorded here. Section numbers follow the source document, `JC-QuantumSSH-Baseline-v1.0.md`. See the [roadmap](roadmap/roadmap.md) for phase allocations and the [traceability matrix](roadmap/traceability.md) for planning links. The [foundation record](foundation/acceptance.md#local-governance) documents the scope of local governance.
 
 ## Explanation
 

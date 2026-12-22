@@ -176,7 +176,7 @@ Security, testing and observability are cross-cutting concerns.
 
 FastAPI, React, PostgreSQL, Redis and Kubernetes are deferred until needed in later stages.
 
-The initial repository concept included source, test, laboratory, example, article and documentation directories, GitHub workflows and governance files. The refined architecture in [Section 3.4](../architecture/overview.md#34-refined-python-module-structure) and the approved F03.1 [repository governance](../../AGENTS.md) supersede the preliminary tree.
+The initial repository concept included source, test, laboratory, example, article and documentation directories, GitHub workflows and governance files. The refined architecture in [Section 3.4](../architecture/overview.md#34-refined-python-module-structure) and the approved F03.1 governance supersede the preliminary tree. The [foundation record](../foundation/acceptance.md#local-governance) documents the current local scope.
 
 ## 1.8 Mandatory engineering principles
 
@@ -208,4 +208,4 @@ The initial repository concept included source, test, laboratory, example, artic
 | CI/CD | Automated quality gates |
 | Research | Experimentally reproducible results |
 
-See the [roadmap](../roadmap/roadmap.md) for phase planning and [AGENTS.md](../../AGENTS.md#scope-and-routing) for the token-efficiency policy. F00 was formally accepted without observations.
+See the [roadmap](../roadmap/roadmap.md) for phase planning. The token-efficiency policy is part of the [local governance](../foundation/acceptance.md#local-governance). F00 was formally accepted without observations.
