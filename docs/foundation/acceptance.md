@@ -15,6 +15,10 @@ This record covers the foundation deliverables and technical evidence. Final pha
 
 The [roadmap acceptance criteria](../roadmap/roadmap.md#f03-acceptance-criteria) define the foundation checks. The [diagrams](diagrams.md) describe how the lab and validation fit together. The [reference verification](reference-verification.md) records the standards and version checks.
 
+## Licensing amendment
+
+F03.9.1 adopted the [MIT License](../../LICENSE) for the project and added [author attribution](../../README.md#author). The [F00 product vision](../product/vision.md) records the original licensing decision.
+
 ## Consolidation checks
 
 - Frozen synchronization, lint, formatting, typing, tests, coverage checks, Bandit, dependency audit, package build, and clean wheel installation passed locally on Python 3.12.3 and 3.14.11.

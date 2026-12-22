@@ -11,13 +11,15 @@
 | Category | Cybersecurity, network security and post-quantum cryptography (PQC) |
 | Development language | Python |
 | SSH engine | OpenSSH |
-| License | Apache 2.0 |
+| License at F00 approval | Apache 2.0 |
 | Development model | Open Source Core |
 | Initial distribution | PyPI and GitHub |
 | Initial operating platform | Linux |
 | Audience | Infrastructure professionals and enterprises |
 | Technical documentation | English |
 | Planning, prompts and execution reports | Brazilian Portuguese |
+
+F03.9.1 adopted the [MIT License](../../LICENSE) for the project. Third-party components retain their respective licenses.
 
 ### Vision
 

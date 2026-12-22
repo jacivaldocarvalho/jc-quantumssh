@@ -7,7 +7,7 @@ name = "jc-quantumssh"
 version = "0.0.0"
 description = "Project foundation for JC QuantumSSH"
 requires-python = ">=3.12"
-license = "Apache-2.0"
+license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 

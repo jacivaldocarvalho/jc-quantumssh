@@ -8,4 +8,4 @@ def test_installed_package_metadata() -> None:
 
     assert jc_quantumssh.__name__ == "jc_quantumssh"
     assert package["Requires-Python"] == ">=3.12"
-    assert package["License-Expression"] == "Apache-2.0"
+    assert package["License-Expression"] == "MIT"
