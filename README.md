@@ -1,6 +1,21 @@
 # JC QuantumSSH
 
+[![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB)](pyproject.toml)
+[![MIT License](https://img.shields.io/badge/License-MIT-blue)](LICENSE)
+[![GitHub Actions Quality CI](https://github.com/jacivaldocarvalho/jc-quantumssh/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/jacivaldocarvalho/jc-quantumssh/actions/workflows/quality.yml)
+[![OpenSSH](https://img.shields.io/badge/SSH%20engine-OpenSSH-333333)](https://www.openssh.org/)
+[![Linux](https://img.shields.io/badge/Platform-Linux-FCC624)](docs/development/setup.md)
+[![Development stage](https://img.shields.io/badge/Stage-In%20development-orange)](docs/roadmap/roadmap.md)
+
 JC QuantumSSH is a Python CLI for collecting SSH cryptographic evidence. A local client can support an algorithm that a server never advertises. A server can advertise an algorithm without completing an exchange with it. `qssh` makes these observations explicit and provides terminal and JSON output for review or automation.
+
+## Why this matters
+
+IT and telecommunications teams rely on SSH to administer servers, network equipment, and operational infrastructure. During a cryptographic migration, available algorithms differ across client versions, device platforms, and server configurations. An inventory of advertised algorithms helps identify candidates for testing. A controlled exchange adds evidence that a specific endpoint can use the required algorithm with a verified host identity.
+
+SSH traffic captured today can face future disclosure if a sufficiently capable quantum computer can defeat the key agreement used to protect it. OpenSSH offers hybrid key exchange to address this long-term confidentiality risk. Host identity and user authentication have separate migration requirements. [OpenSSH post-quantum guidance](https://www.openssh.org/pq.html)
+
+The project supports cryptographic agility by recording observed algorithms and their evidence sources, giving operators a consistent basis for checking compatibility before and after planned changes. The current CLI collects evidence from one authorized endpoint at a time. The roadmap describes planned readiness assessment and policy capabilities. [Project roadmap](docs/roadmap/roadmap.md)
 
 ## What works today
 
