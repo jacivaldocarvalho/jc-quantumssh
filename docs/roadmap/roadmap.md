@@ -8,7 +8,7 @@
 | I — Foundation | F01 | PRD and requirements | Approved |
 | I — Foundation | F02 | Architecture and threat modeling | Approved |
 | I — Foundation | F03 | Foundation and experimental laboratory | Technical review recorded; final acceptance pending |
-| II — CLI and PyPI | F04 | Discovery and SSH auditing | Planned |
+| II — CLI and PyPI | F04 | Discovery and SSH auditing | F04.1–F04.5 implemented; F04.6 technical consolidation recorded, final acceptance pending |
 | II — CLI and PyPI | F05 | Assessment and Risk Engine | Planned |
 | II — CLI and PyPI | F06 | Policies and secure connection | Planned |
 | II — CLI and PyPI | F07 | Inventory and reports | Planned |
@@ -59,3 +59,11 @@ The first public product milestone is F09, an installable and functional Python 
 - [x] No real secrets committed.
 
 Experimental PQC authentication remains subject to technical availability. If not validated, do not claim fulfillment; the corresponding strict profile remains unavailable.
+
+## F04 implementation status
+
+F04.1 covers RF-001–RF-007 through [`qssh doctor`](../reference/doctor.md). F04.2 covers the local scope of RF-008–RF-014 through [`qssh algorithms`](../reference/algorithms.md). F04.3 covers unauthenticated remote discovery under RF-014–RF-017 and RF-019–RF-021 through [`qssh discover`](../reference/discover.md). F04.4 covers RF-018 and supplies negotiated evidence for RF-014 under the RF-019–RF-021 bounds through [`qssh negotiate`](../reference/negotiate.md).
+
+F04.5 composes these results in [`qssh audit`](../reference/audit.md), with E1 by default and an independent E2 probe by explicit request. F05 readiness and risk work remains planned.
+
+F04.6 consolidates RF-001–RF-021 in the [technical acceptance record](../foundation/f04-acceptance.md), with [runtime diagrams](../architecture/f04-runtime.md) and [CLI demonstrations](../assets/demos/README.md).

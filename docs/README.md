@@ -4,6 +4,8 @@ The approved F00–F02 planning baseline is recorded here. Section numbers follo
 
 ## Explanation
 
+- [F04 runtime architecture and Docker validation](architecture/f04-runtime.md)
+- [F04 technical acceptance and requirement evidence](foundation/f04-acceptance.md)
 - [Foundation technical acceptance](foundation/acceptance.md) and [validation diagrams](foundation/diagrams.md)
 - [F00 product vision and scope](product/vision.md)
 - [F02 architecture overview](architecture/overview.md)
@@ -14,7 +16,7 @@ The approved F00–F02 planning baseline is recorded here. Section numbers follo
 ## Reference
 
 - [F01 product requirements and controls](product/prd.md)
-- [Preliminary CLI contract](reference/cli.md)
+- [CLI contract](reference/cli.md), [local environment diagnostics](reference/doctor.md), [local algorithm inventory](reference/algorithms.md), [remote SSH advertisement discovery](reference/discover.md), [controlled SSH negotiation](reference/negotiate.md), and [single-endpoint audit](reference/audit.md)
 - [Component and Python interfaces](architecture/contracts.md) and [persistence and public data contracts](architecture/data-model.md)
 - [Cryptographic policy](security/crypto-policy.md), [secure process execution](security/process-execution.md), and [software supply chain](security/supply-chain.md)
 - [Threat register](security/threat-register.md) and [planned security scenarios](security/testing.md)

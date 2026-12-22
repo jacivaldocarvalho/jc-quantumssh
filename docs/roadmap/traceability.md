@@ -6,6 +6,18 @@ Security scenario links are proposed verification candidates. Python implementat
 
 The [foundation acceptance record](../foundation/acceptance.md) traces F03.1–F03.8 to their deliverables. Native OpenSSH evidence exists for ST-001, ST-002, ST-003, ST-012, ST-014, ST-015, and ST-020 in the [F03.7 record](../../labs/f03.7-evidence.md).
 
+F04.1 implements RF-001–RF-007 in [`qssh doctor`](../reference/doctor.md). The [local discovery tests](../../tests/unit/test_doctor.py) cover platform and dependency detection, trusted executable selection, bounded process execution, partial failures, argument handling, and JSON output.
+
+F04.2 implements the local scope of RF-008–RF-014 in [`qssh algorithms`](../reference/algorithms.md). The [algorithm inventory tests](../../tests/unit/test_algorithms.py) cover category and role mapping, exact identifiers and aliases, unknown and experimental entries, invalid catalog rejection, and unavailable discovery evidence.
+
+F04.3 implements RF-015–RF-017 and RF-019–RF-021 in [`qssh discover`](../reference/discover.md) and adds advertised evidence for RF-014. The [discovery tests](../../tests/unit/test_remote_discovery.py) cover authorization, input bounds, deadlines, public-message parsing, and refusal or malformed responses.
+
+F04.4 implements RF-018 and supplies negotiated evidence for RF-014 under the RF-019–RF-021 bounds in [`qssh negotiate`](../reference/negotiate.md). The [negotiation tests](../../tests/unit/test_negotiation.py) cover strict pins, complete and incomplete evidence, independent transport options, unavailable algorithms, and bounded attempts. The three evidence sources remain separate in the [CLI contract](../reference/cli.md).
+
+F04.5 consolidates the existing RF-001–RF-021 evidence paths in [`qssh audit`](../reference/audit.md). The [audit tests](../../tests/unit/test_audit.py) check the default E1 scope, explicit E2, distinct transport origins, partial results, and stage exit codes. The audit adds no readiness or policy criteria.
+
+The [F04.6 technical acceptance record](../foundation/f04-acceptance.md) maps each RF-001–RF-021 to its observed outcome and links to the laboratory and package validation evidence.
+
 ## Functional requirements
 
 | Requirements | Module | Approved phase | Related decisions | Related threats and planned controls |

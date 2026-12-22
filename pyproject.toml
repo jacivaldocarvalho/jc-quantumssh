@@ -11,6 +11,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.scripts]
+qssh = "jc_quantumssh.cli.app:main"
+
 [dependency-groups]
 dev = [
     "bandit",

@@ -1,10 +1,48 @@
 # JC QuantumSSH
 
-JC QuantumSSH is a Python project for assessing SSH cryptographic readiness and applying policy through OpenSSH. The current foundation consists of the package skeleton, development quality gates, and an isolated OpenSSH laboratory.
+JC QuantumSSH is a Python CLI for collecting SSH cryptographic evidence. A local client can support an algorithm that a server never advertises. A server can advertise an algorithm without completing an exchange with it. `qssh` makes these observations explicit and provides terminal and JSON output for review or automation.
 
-## Development
+## What works today
 
-Use Python 3.12 or later, uv, and GNU Make.
+| Command | Evidence collected |
+| --- | --- |
+| [`qssh doctor`](docs/reference/doctor.md) | Local OpenSSH installation, capabilities, and effective configuration |
+| [`qssh algorithms`](docs/reference/algorithms.md) | Local algorithm inventory classified against a versioned catalog |
+| [`qssh discover`](docs/reference/discover.md) | Public SSH identification and initial server proposals (E1) |
+| [`qssh negotiate`](docs/reference/negotiate.md) | One controlled key exchange with strict host-key verification (E2) |
+| [`qssh audit`](docs/reference/audit.md) | Consolidated local inventory and E1, with optional independent E2 |
+
+## Architecture and security
+
+The [runtime architecture](docs/architecture/f04-runtime.md) separates CLI orchestration, evidence collection, and infrastructure adapters. The Python 3.12+ package has no third-party runtime dependencies. It uses a bounded TCP reader for the initial public advertisement and delegates cryptographic negotiation to OpenSSH. The toolchain uses uv, Hatchling, GNU Make, and GitHub Actions. Docker Compose provides the isolated test laboratory.
+
+Remote commands require explicit authorization for a single numeric endpoint. E1 comes from an unauthenticated advertisement. E2 runs on a separate transport and requires an exact KEX, a pre-verified host pin, and both `NEWKEYS` markers. The probe disables credential-based authentication, forwarding, and multiplexing, and opens no remote command channel. See the [negotiation trust-file requirements](docs/reference/negotiate.md#trust-and-transport).
+
+## Install and try
+
+From a checkout, use Python 3.12 or later, uv, GNU Make, and OpenSSH.
+
+```sh
+make sync
+uv run qssh doctor --format json
+uv run qssh algorithms --format json
+```
+
+![Terminal recording of local OpenSSH diagnostics and the classified algorithm inventory](docs/assets/demos/doctor-algorithms.gif)
+
+Replace the documentation address with an authorized numeric endpoint. For E2, supply a local file containing its independently verified host key.
+
+```sh
+uv run qssh discover 192.0.2.10 --authorized --port 2222 --format json
+uv run qssh audit 192.0.2.10 --authorized --port 2222 --negotiate \
+  --known-hosts ./trusted-hosts --kex mlkem768x25519-sha256 --format json
+```
+
+![Terminal recording of E1 discovery from a public SSH algorithm advertisement](docs/assets/demos/discover.gif)
+
+![Terminal recording of an audit that reports public E1 and a separate verified E2 exchange](docs/assets/demos/audit-e1-e2.gif)
+
+## Tests and observed results
 
 ```sh
 make sync
@@ -12,7 +50,9 @@ make check
 make install-check
 ```
 
-See the [development guide](docs/development/setup.md) for prerequisites and checks, or the [laboratory guide](labs/README.md) to run the isolated SSH profiles.
+The gates run Ruff, Mypy, pytest with coverage, Bandit, pip-audit, and a clean wheel installation. See the [development guide](docs/development/setup.md) for prerequisites and commands.
+
+The [isolated laboratory](labs/README.md) recorded E1 and E2 for classical X25519, hybrid NTRU, and hybrid ML-KEM profiles. Mismatched host pins and incompatible KEX requirements stopped E2 while the audit retained earlier E1 evidence. See the [F04 acceptance record](docs/foundation/f04-acceptance.md) and [audit observations](labs/f04.5-evidence.md) for the tested scope and limitations.
 
 ## Project records
 

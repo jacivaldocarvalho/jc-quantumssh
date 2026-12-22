@@ -1,0 +1,808 @@
+{
+  "schema_version": "1.0",
+  "catalog_version": "1.0.0",
+  "algorithms": [
+    {
+      "name": "mlkem768x25519-sha256",
+      "category": "key_exchange",
+      "family": "hybrid",
+      "components": [
+        "ML-KEM-768",
+        "X25519",
+        "SHA-256"
+      ],
+      "quantum_resistance": "designed_to_resist",
+      "specification": "https://www.rfc-editor.org/rfc/rfc10042.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Informational SSH specification."
+      ]
+    },
+    {
+      "name": "mlkem768nistp256-sha256",
+      "category": "key_exchange",
+      "family": "hybrid",
+      "components": [
+        "ML-KEM-768",
+        "NIST P-256 ECDH",
+        "SHA-256"
+      ],
+      "quantum_resistance": "designed_to_resist",
+      "specification": "https://www.rfc-editor.org/rfc/rfc10042.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Informational SSH specification."
+      ]
+    },
+    {
+      "name": "mlkem1024nistp384-sha384",
+      "category": "key_exchange",
+      "family": "hybrid",
+      "components": [
+        "ML-KEM-1024",
+        "NIST P-384 ECDH",
+        "SHA-384"
+      ],
+      "quantum_resistance": "designed_to_resist",
+      "specification": "https://www.rfc-editor.org/rfc/rfc10042.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Informational SSH specification."
+      ]
+    },
+    {
+      "name": "sntrup761x25519-sha512",
+      "category": "key_exchange",
+      "family": "hybrid",
+      "components": [
+        "sntrup761",
+        "X25519",
+        "SHA-512"
+      ],
+      "quantum_resistance": "designed_to_resist",
+      "specification": "https://www.rfc-editor.org/rfc/rfc9941.html",
+      "lifecycle": "active",
+      "aliases": [
+        "sntrup761x25519-sha512@openssh.com"
+      ],
+      "implementation_status": "established",
+      "limitations": [
+        "Informational SSH specification."
+      ]
+    },
+    {
+      "name": "curve25519-sha256",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "X25519",
+        "SHA-256"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8731.html",
+      "lifecycle": "active",
+      "aliases": [
+        "curve25519-sha256@libssh.org"
+      ],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "ecdh-sha2-nistp256",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "NIST P-256 ECDH",
+        "SHA-2"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc5656.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "ecdh-sha2-nistp384",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "NIST P-384 ECDH",
+        "SHA-2"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc5656.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "ecdh-sha2-nistp521",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "NIST P-521 ECDH",
+        "SHA-2"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc5656.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "diffie-hellman-group14-sha256",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH group 14",
+        "SHA-256"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8268.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "diffie-hellman-group16-sha512",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH group 16",
+        "SHA-512"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8268.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "diffie-hellman-group18-sha512",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH group 18",
+        "SHA-512"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8268.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha256",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH group exchange",
+        "SHA-256"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4419.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "diffie-hellman-group1-sha1",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH",
+        "SHA-1"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc9142.html",
+      "lifecycle": "obsolete",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "See RFC 9142 for updated status."
+      ]
+    },
+    {
+      "name": "diffie-hellman-group14-sha1",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH",
+        "SHA-1"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc9142.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "See RFC 9142 for updated status."
+      ]
+    },
+    {
+      "name": "diffie-hellman-group-exchange-sha1",
+      "category": "key_exchange",
+      "family": "classical",
+      "components": [
+        "Finite-field DH",
+        "SHA-1"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc9142.html",
+      "lifecycle": "obsolete",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "See RFC 9142 for updated status."
+      ]
+    },
+    {
+      "name": "ecdsa-sha2-nistp256",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "NIST P-256 ECDSA",
+        "SHA-2"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc5656.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp384",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "NIST P-384 ECDSA",
+        "SHA-2"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc5656.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "ecdsa-sha2-nistp521",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "NIST P-521 ECDSA",
+        "SHA-2"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc5656.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "ssh-ed25519",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "Ed25519"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8709.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "rsa-sha2-256",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "RSA",
+        "SHA-256"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8332.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "The RSA key format has a separate identifier."
+      ]
+    },
+    {
+      "name": "rsa-sha2-512",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "RSA",
+        "SHA-512"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc8332.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "The RSA key format has a separate identifier."
+      ]
+    },
+    {
+      "name": "ssh-rsa",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "RSA",
+        "SHA-1"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Signature identifier here. The same name is also used for the RSA key format."
+      ]
+    },
+    {
+      "name": "ssh-dss",
+      "category": "signature",
+      "family": "classical",
+      "components": [
+        "DSA",
+        "SHA-1"
+      ],
+      "quantum_resistance": "classical",
+      "specification": "https://www.openssh.org/releasenotes.html",
+      "lifecycle": "obsolete",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Removed in upstream OpenSSH 10.0. Older clients can still list it."
+      ]
+    },
+    {
+      "name": "ssh-mldsa44-ed25519",
+      "category": "signature",
+      "family": "hybrid",
+      "components": [
+        "ML-DSA-44",
+        "Ed25519"
+      ],
+      "quantum_resistance": "designed_to_resist",
+      "specification": "https://datatracker.ietf.org/doc/draft-miller-sshm-mldsa44-ed25519-composite-sigs/",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "experimental",
+      "limitations": [
+        "Draft-based SSH signature. The unqualified identifier appeared in OpenSSH 10.6."
+      ]
+    },
+    {
+      "name": "ssh-mldsa44-ed25519@openssh.com",
+      "category": "signature",
+      "family": "hybrid",
+      "components": [
+        "ML-DSA-44",
+        "Ed25519"
+      ],
+      "quantum_resistance": "designed_to_resist",
+      "specification": "https://www.openssh.org/releasenotes.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "experimental",
+      "limitations": [
+        "Earlier experimental variant. OpenSSH requires regenerating keys when moving to the unqualified identifier."
+      ]
+    },
+    {
+      "name": "aes128-ctr",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-128",
+        "CTR"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4344.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Does not provide integrated integrity."
+      ]
+    },
+    {
+      "name": "aes128-cbc",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-128",
+        "CBC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "aes192-ctr",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-192",
+        "CTR"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4344.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Does not provide integrated integrity."
+      ]
+    },
+    {
+      "name": "aes192-cbc",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-192",
+        "CBC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "aes256-ctr",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-256",
+        "CTR"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4344.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Does not provide integrated integrity."
+      ]
+    },
+    {
+      "name": "aes256-cbc",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-256",
+        "CBC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "3des-cbc",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "Triple DES",
+        "CBC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "aes128-gcm@openssh.com",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-128",
+        "GCM"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Authenticated encryption. Separate MAC selection does not establish integrity when this cipher is used."
+      ]
+    },
+    {
+      "name": "aes256-gcm@openssh.com",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "AES-256",
+        "GCM"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Authenticated encryption. Separate MAC selection does not establish integrity when this cipher is used."
+      ]
+    },
+    {
+      "name": "chacha20-poly1305@openssh.com",
+      "category": "cipher",
+      "family": "symmetric",
+      "components": [
+        "ChaCha20",
+        "Poly1305"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL.chacha20poly1305",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": [
+        "Authenticated encryption with integrated integrity."
+      ]
+    },
+    {
+      "name": "hmac-sha2-256",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-256"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc6668.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha2-256-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-256",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha2-512",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-512"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc6668.html",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha2-512-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-512",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha1",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-1"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha1-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-1",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha1-96",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-1-96"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-sha1-96-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-SHA-1-96",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-md5",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-MD5"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-md5-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-MD5",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-md5-96",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-MD5-96"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://www.rfc-editor.org/rfc/rfc4253.html",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "hmac-md5-96-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "HMAC-MD5-96",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "legacy",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "umac-64@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "UMAC-64"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/mac.c",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "umac-64-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "UMAC-64",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "umac-128@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "UMAC-128"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/mac.c",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    },
+    {
+      "name": "umac-128-etm@openssh.com",
+      "category": "integrity",
+      "family": "symmetric",
+      "components": [
+        "UMAC-128",
+        "Encrypt-then-MAC"
+      ],
+      "quantum_resistance": "not_assessed",
+      "specification": "https://github.com/openssh/openssh-portable/blob/V_10_0_P2/PROTOCOL",
+      "lifecycle": "active",
+      "aliases": [],
+      "implementation_status": "established",
+      "limitations": []
+    }
+  ]
+}
