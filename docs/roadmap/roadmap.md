@@ -2,12 +2,12 @@
 
 ## 5.1 Consolidated F00–F19 roadmap
 
-| Stage | Phase | Delivery | Status at consolidation |
+| Stage | Phase | Delivery | Status |
 |---|---|---|---|
 | I — Foundation | F00 | Product vision and scope | Approved |
 | I — Foundation | F01 | PRD and requirements | Approved |
 | I — Foundation | F02 | Architecture and threat modeling | Approved |
-| I — Foundation | F03 | Foundation and experimental laboratory | In progress; F03.1 approved |
+| I — Foundation | F03 | Foundation and experimental laboratory | Technical review recorded; final acceptance pending |
 | II — CLI and PyPI | F04 | Discovery and SSH auditing | Planned |
 | II — CLI and PyPI | F05 | Assessment and Risk Engine | Planned |
 | II — CLI and PyPI | F06 | Policies and secure connection | Planned |
@@ -32,30 +32,30 @@ The first public product milestone is F09, an installable and functional Python 
 | Subphase | Delivery | Status |
 |---|---|---|
 | F03.1 | Repository and governance | Approved; existing repository reused |
-| F03.2 | Record approved F00, F01 and F02 baselines | Next; this document is input |
-| F03.3 | Python environment and quality gates | Planned |
-| F03.4 | Isolated OpenSSH laboratory | Planned |
-| F03.5 | Classical and hybrid KEX validation | Planned |
-| F03.6 | Experimental PQC authentication validation | Planned |
-| F03.7 | Policies and negative security-control validation | Planned |
-| F03.8 | Instrumentation proof of concept | Planned |
-| F03.9 | Foundation review, acceptance and publication | Planned |
+| F03.2 | Record approved F00, F01 and F02 baselines | Recorded and committed in F03.2.1 |
+| F03.3 | Python environment and quality gates | Locally verified |
+| F03.4 | Isolated OpenSSH laboratory | Verified on Linux amd64 |
+| F03.5 | Classical and hybrid KEX validation | Three profiles verified |
+| F03.6 | Experimental PQC authentication validation | Assessed; hybrid signatures unavailable in the pinned image |
+| F03.7 | Policies and negative security-control validation | Selected native OpenSSH controls verified |
+| F03.8 | Instrumentation proof of concept | Sample collection verified |
+| F03.9 | Foundation review, acceptance and publication | [Technical review recorded](../foundation/acceptance.md); final acceptance pending |
 
-### F03 acceptance criteria (not yet validated as a whole)
+### F03 acceptance criteria
 
-- [ ] Repository initialized and versioned.
-- [ ] Main prompt and specialists configured (`AGENTS.md`, `.agquantumssh/`); F03.1 individually approved.
-- [ ] F00–F02 baselines documented in English.
-- [ ] Reproducible Python environment.
-- [ ] Initial quality gates working.
-- [ ] Isolated Docker laboratory.
-- [ ] Classical SSH negotiation demonstrated.
-- [ ] Hybrid SSH negotiation demonstrated.
-- [ ] Experimental authentication support assessed.
-- [ ] Downgrade blocking demonstrated.
-- [ ] Identity verification demonstrated.
-- [ ] Preliminary instrumentation validated.
-- [ ] Technical limitations documented.
-- [ ] No real secrets committed.
+- [x] Repository initialized and versioned.
+- [x] Main prompt and specialists configured (`AGENTS.md`, `.agquantumssh/`); F03.1 individually approved.
+- [x] F00–F02 baselines documented in English.
+- [x] Reproducible Python environment.
+- [x] Initial quality gates working.
+- [x] Isolated Docker laboratory.
+- [x] Classical SSH negotiation demonstrated.
+- [x] Hybrid SSH negotiation demonstrated.
+- [x] Experimental authentication support assessed.
+- [x] Downgrade blocking demonstrated.
+- [x] Identity verification demonstrated.
+- [x] Preliminary instrumentation validated.
+- [x] Technical limitations documented.
+- [x] No real secrets committed.
 
 Experimental PQC authentication remains subject to technical availability. If not validated, do not claim fulfillment; the corresponding strict profile remains unavailable.

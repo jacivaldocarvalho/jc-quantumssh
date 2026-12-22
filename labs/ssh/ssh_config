@@ -1,0 +1,21 @@
+Host classical hybrid-ntru hybrid-mlkem
+    Port 2222
+    User lab
+    IdentityFile /keys/id_ed25519
+    IdentityAgent none
+    UserKnownHostsFile /keys/known_hosts
+    GlobalKnownHostsFile none
+    StrictHostKeyChecking yes
+    UpdateHostKeys no
+    IdentitiesOnly yes
+    BatchMode yes
+    PreferredAuthentications publickey
+
+Host classical
+    KexAlgorithms curve25519-sha256
+
+Host hybrid-ntru
+    KexAlgorithms sntrup761x25519-sha512
+
+Host hybrid-mlkem
+    KexAlgorithms mlkem768x25519-sha256

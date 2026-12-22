@@ -1,0 +1,85 @@
+name: jc-quantumssh-lab
+
+x-container: &container
+  image: jc-quantumssh-lab:openssh-10.0p1-deb13u4
+  pull_policy: never
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+
+x-server: &server
+  <<: *container
+  entrypoint: ["/bin/sh", "/opt/lab/server.sh"]
+  depends_on:
+    keys:
+      condition: service_completed_successfully
+  cap_add: [SETUID, SETGID, SYS_CHROOT]
+  networks: [lab]
+  tmpfs:
+    - /run/sshd:mode=0755
+  healthcheck:
+    test: ["CMD", "/bin/bash", "/opt/lab/server-health.sh"]
+    interval: 2s
+    timeout: 3s
+    retries: 10
+
+services:
+  keys:
+    <<: *container
+    build: .
+    network_mode: none
+    cap_add: [CHOWN]
+    command: ["/bin/sh", "/opt/lab/keys.sh"]
+    volumes:
+      - client-keys:/keys/client
+      - classical-keys:/keys/classical
+      - ntru-keys:/keys/hybrid-ntru
+      - mlkem-keys:/keys/hybrid-mlkem
+
+  classical:
+    <<: *server
+    command: ["curve25519-sha256"]
+    volumes: [classical-keys:/keys:ro]
+
+  hybrid-ntru:
+    <<: *server
+    command: ["sntrup761x25519-sha512"]
+    volumes: [ntru-keys:/keys:ro]
+
+  hybrid-mlkem:
+    <<: *server
+    command: ["mlkem768x25519-sha256"]
+    volumes: [mlkem-keys:/keys:ro]
+
+  client:
+    <<: *container
+    user: "10001:10001"
+    command: ["sleep", "infinity"]
+    networks: [lab]
+    volumes: [client-keys:/keys:ro]
+    depends_on:
+      classical:
+        condition: service_healthy
+      hybrid-ntru:
+        condition: service_healthy
+      hybrid-mlkem:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "test -r /keys/id_ed25519 && test -s /keys/known_hosts"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+networks:
+  lab:
+    internal: true
+    enable_ipv6: false
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+
+volumes:
+  client-keys:
+  classical-keys:
+  ntru-keys:
+  mlkem-keys:

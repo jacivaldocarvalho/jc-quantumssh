@@ -1,0 +1,23 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+/.venv/
+
+# Packaging artifacts
+/build/
+/dist/
+*.egg-info/
+
+# Test, coverage, and analysis artifacts
+/.pytest_cache/
+/.mypy_cache/
+/.ruff_cache/
+/.coverage
+/.coverage.*
+/coverage.xml
+/htmlcov/
+
+# Local environment settings
+/.env
+/.env.*
+!/.env.example

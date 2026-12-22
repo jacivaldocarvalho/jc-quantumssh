@@ -2,7 +2,9 @@
 
 The [F01 allocation](../product/prd.md#23-functional-requirements) assigns RF modules to implementation phases. The baseline gives no individual phase allocation for RNFs. ADR and threat-control links below are F03.2 planning associations for review. RF associations apply at module level. Each threat ID leads to its planned control in the register.
 
-Security scenario links are proposed verification candidates. Implementation and execution evidence are pending. A blank association (—) means this matrix records no direct association in that column.
+Security scenario links are proposed verification candidates. Python implementation and acceptance evidence are pending. A blank association (—) means this matrix records no direct association in that column.
+
+The [foundation acceptance record](../foundation/acceptance.md) traces F03.1–F03.8 to their deliverables. Native OpenSSH evidence exists for ST-001, ST-002, ST-003, ST-012, ST-014, ST-015, and ST-020 in the [F03.7 record](../../labs/f03.7-evidence.md).
 
 ## Functional requirements
 

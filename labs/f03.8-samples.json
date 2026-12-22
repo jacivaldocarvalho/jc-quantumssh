@@ -1,0 +1,276 @@
+{
+  "metadata": {
+    "started_utc": "2026-12-22T16:07:02.523118+00:00",
+    "clock": "time.monotonic_ns on the host",
+    "clock_resolution_seconds": 1e-09,
+    "measurement_boundary": "Host-side Compose exec invocation through SSH exit and output capture",
+    "host_os": "Linux",
+    "host_kernel": "7.0.0-44-generic",
+    "architecture": "x86_64",
+    "host_cpu_model": "Intel(R) Core(TM) 7 240H",
+    "host_logical_cpus": 16,
+    "python_version": "3.12.3",
+    "docker_engine": "29.10.2",
+    "docker_compose": "5.8.1",
+    "image_id": "sha256:e8b0e69cbbffb4c09f3c2bf9c1053d96cb7324e440362a0101c3ef855a615846",
+    "openssh_client": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.10 1 Dec 2026",
+    "openssh_server": "OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.10 1 Dec 2026",
+    "debian_packages": [
+      "openssh-client\t1:10.0p1-7+deb13u4",
+      "openssh-server\t1:10.0p1-7+deb13u4"
+    ],
+    "network": "Internal isolated Compose bridge; no network emulation",
+    "concurrency": 1,
+    "warmups_per_profile": 1,
+    "measured_repetitions_per_profile": 5,
+    "ssh_options": [
+      "ssh",
+      "-vv",
+      "-F",
+      "/opt/lab/ssh_config",
+      "-T",
+      "-o",
+      "ControlMaster=no",
+      "-o",
+      "ControlPath=none",
+      "-o",
+      "ControlPersist=no",
+      "-o",
+      "ConnectTimeout=5",
+      "-o",
+      "HostKeyAlgorithms=ssh-ed25519",
+      "-o",
+      "PubkeyAcceptedAlgorithms=ssh-ed25519",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "IdentityAgent=none"
+    ],
+    "remote_command": "true (existing forced success command)",
+    "required_kex": {
+      "classical": "curve25519-sha256",
+      "hybrid-ntru": "sntrup761x25519-sha512",
+      "hybrid-mlkem": "mlkem768x25519-sha256"
+    }
+  },
+  "samples_in_execution_order": [
+    {
+      "profile": "classical",
+      "phase": "warmup",
+      "repetition": 1,
+      "elapsed_ns": 276103761,
+      "negotiated_kex": "curve25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-ntru",
+      "phase": "warmup",
+      "repetition": 1,
+      "elapsed_ns": 343048958,
+      "negotiated_kex": "sntrup761x25519-sha512",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-mlkem",
+      "phase": "warmup",
+      "repetition": 1,
+      "elapsed_ns": 274889801,
+      "negotiated_kex": "mlkem768x25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "classical",
+      "phase": "measured",
+      "repetition": 1,
+      "elapsed_ns": 285720920,
+      "negotiated_kex": "curve25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-ntru",
+      "phase": "measured",
+      "repetition": 1,
+      "elapsed_ns": 349989563,
+      "negotiated_kex": "sntrup761x25519-sha512",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-mlkem",
+      "phase": "measured",
+      "repetition": 1,
+      "elapsed_ns": 260354197,
+      "negotiated_kex": "mlkem768x25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-ntru",
+      "phase": "measured",
+      "repetition": 2,
+      "elapsed_ns": 326556400,
+      "negotiated_kex": "sntrup761x25519-sha512",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-mlkem",
+      "phase": "measured",
+      "repetition": 2,
+      "elapsed_ns": 264124101,
+      "negotiated_kex": "mlkem768x25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "classical",
+      "phase": "measured",
+      "repetition": 2,
+      "elapsed_ns": 276348331,
+      "negotiated_kex": "curve25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-mlkem",
+      "phase": "measured",
+      "repetition": 3,
+      "elapsed_ns": 286836205,
+      "negotiated_kex": "mlkem768x25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "classical",
+      "phase": "measured",
+      "repetition": 3,
+      "elapsed_ns": 293458563,
+      "negotiated_kex": "curve25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-ntru",
+      "phase": "measured",
+      "repetition": 3,
+      "elapsed_ns": 370569234,
+      "negotiated_kex": "sntrup761x25519-sha512",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "classical",
+      "phase": "measured",
+      "repetition": 4,
+      "elapsed_ns": 290222671,
+      "negotiated_kex": "curve25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-ntru",
+      "phase": "measured",
+      "repetition": 4,
+      "elapsed_ns": 331900787,
+      "negotiated_kex": "sntrup761x25519-sha512",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-mlkem",
+      "phase": "measured",
+      "repetition": 4,
+      "elapsed_ns": 259738385,
+      "negotiated_kex": "mlkem768x25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-ntru",
+      "phase": "measured",
+      "repetition": 5,
+      "elapsed_ns": 354169935,
+      "negotiated_kex": "sntrup761x25519-sha512",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "hybrid-mlkem",
+      "phase": "measured",
+      "repetition": 5,
+      "elapsed_ns": 277650419,
+      "negotiated_kex": "mlkem768x25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    },
+    {
+      "profile": "classical",
+      "phase": "measured",
+      "repetition": 5,
+      "elapsed_ns": 287175149,
+      "negotiated_kex": "curve25519-sha256",
+      "exit_code": 0,
+      "host_verified": true,
+      "newkeys_sent_and_received": true,
+      "publickey_authenticated": true
+    }
+  ],
+  "measured_summary": {
+    "classical": {
+      "count": 5,
+      "min_ns": 276348331,
+      "median_ns": 287175149,
+      "max_ns": 293458563
+    },
+    "hybrid-ntru": {
+      "count": 5,
+      "min_ns": 326556400,
+      "median_ns": 349989563,
+      "max_ns": 370569234
+    },
+    "hybrid-mlkem": {
+      "count": 5,
+      "min_ns": 259738385,
+      "median_ns": 264124101,
+      "max_ns": 286836205
+    }
+  }
+}
